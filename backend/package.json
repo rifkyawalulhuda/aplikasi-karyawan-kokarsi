@@ -65,7 +65,6 @@
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.4.2",
     "exceljs": "^4.4.0",
-    "file-type": "^16.5.4",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
@@ -73,13 +72,22 @@
     "pg": "^8.22.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "allowScripts": {
     "prisma@7.8.0": true,
     "unrs-resolver@1.12.2": true,
     "@prisma/engines@7.8.0": true,
     "esbuild@0.28.1": true,
-    "bcrypt@6.0.0": true
+    "bcrypt@6.0.0": true,
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
+  },
+  "overrides": {
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1",
+    "archiver": "^8.0.0",
+    "readdir-glob": "^4.0.0",
+    "effect": "^3.22.1"
   }
 }
