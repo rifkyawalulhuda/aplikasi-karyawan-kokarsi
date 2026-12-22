@@ -7,6 +7,7 @@ import { readFileSync, unlinkSync } from 'fs'
 import { WarningLettersService, CreateWarningLetterDto, UpdateWarningLetterDto } from './warning-letters.service'
 import { PdfGeneratorService } from './pdf-generator.service'
 import { validateImageBuffer, validatePdfBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 
 @UseGuards(AuthGuard('jwt'))
 @Controller('warning-letters')
@@ -97,7 +98,7 @@ export class WarningLettersController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 10 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.DOCUMENT },
   }))
   async uploadFile(
     @Param('id', ParseIntPipe) id: number,

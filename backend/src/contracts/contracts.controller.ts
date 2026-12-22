@@ -3,8 +3,11 @@ import { AuthGuard } from '@nestjs/passport'
 import { FileInterceptor } from '@nestjs/platform-express'
 import { diskStorage } from 'multer'
 import { join, extname, resolve, normalize, sep } from 'path'
+import { readFileSync, unlinkSync } from 'fs'
 import { ContractsService, CreateContractDto, UpdateContractDto, RenewContractDto } from './contracts.service'
 import { ContractDocumentService } from './contract-document.service'
+import { validatePdfBuffer } from '../shared/file-validation.util'
+import { ALLOWED_PDF_MIME, UPLOAD_LIMITS } from '../shared/upload-policy'
 
 @UseGuards(AuthGuard('jwt'))
 @Controller('contracts')
@@ -148,18 +151,24 @@ export class ContractsController {
       },
     }),
     fileFilter: (_req, file, cb) => {
-      if (file.mimetype !== 'application/pdf') {
+      if (file.mimetype !== ALLOWED_PDF_MIME) {
         return cb(new BadRequestException('Hanya file PDF yang diizinkan'), false)
       }
       cb(null, true)
     },
-    limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
+    limits: { fileSize: UPLOAD_LIMITS.DOCUMENT },
   }))
   async uploadDocument(
     @Param('id', ParseIntPipe) id: number,
     @UploadedFile() file: Express.Multer.File,
   ) {
     if (!file) throw new BadRequestException('File tidak ditemukan')
+    try {
+      await validatePdfBuffer(readFileSync(file.path))
+    } catch (err) {
+      try { unlinkSync(file.path) } catch {}
+      throw err
+    }
     const documentUrl = `/uploads/contracts/scanned/${file.filename}`
     return this.service.updateDocumentUrl(id, documentUrl)
   }

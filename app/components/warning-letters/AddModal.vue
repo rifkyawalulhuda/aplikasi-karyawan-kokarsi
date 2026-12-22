@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isAllowedDocumentMime, UPLOAD_LIMITS, UPLOAD_LIMITS_MB } from '~/utils/upload-policy'
 import * as z from 'zod'
 import type { FormSubmitEvent } from '@nuxt/ui'
 import type { Employee, UserAccount } from '~/types'
@@ -11,6 +12,7 @@ const emit = defineEmits<{
 }>()
 
 const toast = useToast()
+const { compressFile } = useFileCompressor()
 const loading = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
 const selectedFile = ref<File | null>(null)
@@ -191,14 +193,13 @@ function onFileChange(e: Event) {
   const target = e.target as HTMLInputElement
   const file = target.files?.[0]
   if (!file) return
-  const allowed = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
-  if (!allowed.includes(file.type)) {
+  if (!isAllowedDocumentMime(file.type)) {
     toast.add({ title: 'Format tidak didukung', description: 'Gunakan file PDF, JPG, PNG, atau WEBP.', color: 'error' })
     target.value = ''
     return
   }
-  if (file.size > 10 * 1024 * 1024) {
-    toast.add({ title: 'File terlalu besar', description: 'Maksimal 10 MB.', color: 'error' })
+  if (file.size > UPLOAD_LIMITS.DOCUMENT) {
+    toast.add({ title: 'File terlalu besar', description: `Maksimal ${UPLOAD_LIMITS_MB.DOCUMENT} MB.`, color: 'error' })
     target.value = ''
     return
   }
@@ -212,6 +213,8 @@ function clearFile() {
 
 async function uploadFile(spId: number) {
   if (!selectedFile.value) return
+  const compressed = await compressFile(selectedFile.value)
+  selectedFile.value = compressed.file
   const formData = new FormData()
   formData.append('file', selectedFile.value)
   await $fetch(`/api/warning-letters/${spId}/file`, {

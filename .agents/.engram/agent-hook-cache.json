@@ -20,6 +20,160 @@
       "sessionId": "ses_00117a59fffenYlSSNhH3P6qqe",
       "promptHash": "f3af0a3a65c0cf37383e1d01712f7992f0629d73b427b5e00a2870f0ce98bc0e",
       "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_d63348cc3ffeRbihv55Yohsm85": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_d63348cc3ffeRbihv55Yohsm85",
+      "promptHash": "32ca137581b4c5e8fa6d1fd24489433c2fae775ef60ff099f1366bb978c078e4",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_d63338ed2ffet4rqqEkMeNJYK4": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_d63338ed2ffet4rqqEkMeNJYK4",
+      "promptHash": "44b54eec71e7f1b1e61baf7c80f3c24a77def1753b7838c247da1cd7eed8dac7",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_0ccf2b33-ba0b-48df-9c11-a938fba43aa2": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_0ccf2b33-ba0b-48df-9c11-a938fba43aa2",
+      "promptHash": "7d46b0857cfcab0536490d99ca1a237a34f66579b7e3d5737416d7054040ed55",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_3a483d6e-5846-43b8-9e58-e08ef9cdb2e3": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_3a483d6e-5846-43b8-9e58-e08ef9cdb2e3",
+      "promptHash": "4833edc425e8a6c713c76ca764940e2e134133381b4bcb6da60f20f0d97a12a9",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_2888d9b9-2bdf-455f-8580-d2aad89ebb27": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_2888d9b9-2bdf-455f-8580-d2aad89ebb27",
+      "promptHash": "db2ab9ae9e841f6a065bfd4e3b72ef99f9026bbe2df57fc507cf59387f2acd58",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_fb610fac-f9e8-493f-ae46-527d43651ebb": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_fb610fac-f9e8-493f-ae46-527d43651ebb",
+      "promptHash": "eca2d9064638801e2e2d5d62293ec5ad3002ce6794c66e077418c02a24975257",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_48a3ca51-bab8-4e0a-af8b-c1d7eb6419b5": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_48a3ca51-bab8-4e0a-af8b-c1d7eb6419b5",
+      "promptHash": "0b414e447fbfbc3f6fee1e819df854ffda38a413c0e2f6d386945fb8028db9c2",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_bab89578-ce6c-4ece-8920-c72fc02c0ff5": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_bab89578-ce6c-4ece-8920-c72fc02c0ff5",
+      "promptHash": "160d674ca39339e6887dd53bbf55471073f953121756cc254659d25d8e59fc7d",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_24c5b6fa-7433-47d2-a25d-386332f3ca75": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_24c5b6fa-7433-47d2-a25d-386332f3ca75",
+      "promptHash": "01513bd6ba85d4f361dd331e6e28647f9529e5c0a1d449b9b2e665775c651d43",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_baee60e9-0c49-4822-995c-c6239adbc63f": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_baee60e9-0c49-4822-995c-c6239adbc63f",
+      "promptHash": "6de6c1e5e3b298a143295737db8f5f5b53399523095af399c6abf942b82ad17b",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_a5a1e84d-834b-4e51-8d93-22da38de0970": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_a5a1e84d-834b-4e51-8d93-22da38de0970",
+      "promptHash": "0c45d1d14437d2b1c9a5b01ff46afb47801dd4eb995b41a56ad93704b58e92c1",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_d1279173-42cb-46b7-a7bb-cb25b758e931": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_d1279173-42cb-46b7-a7bb-cb25b758e931",
+      "promptHash": "7e3a87899cc7f9f959ebd24f92de74f5961ae5bb0fee33d630de2c183d8a8d18",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_dee4a1ed-317c-450f-b6bf-861705fe486a": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_dee4a1ed-317c-450f-b6bf-861705fe486a",
+      "promptHash": "27f26ba3785a5ee03fc8e6693f2da66059e88a32e6cb04b3fd609dfbacce20b9",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_7b5b3a06-1ed1-40af-8a13-11711f61012e": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_7b5b3a06-1ed1-40af-8a13-11711f61012e",
+      "promptHash": "fcf9804705cb9527c2dcfc19264c4ce1bc2d4aba4cce5b6cafac7b4d21a6431a",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_db5b81d5-a028-4810-8980-2960b3a8fff1": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_db5b81d5-a028-4810-8980-2960b3a8fff1",
+      "promptHash": "d99a7e8e196eb9607fc64fe6c5d5ef2ca742a6368b3c902129670e0c81595002",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_0852f449-e768-4d89-ac5d-74b8b8b13e96": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_0852f449-e768-4d89-ac5d-74b8b8b13e96",
+      "promptHash": "7cc98ee6a6946c6ad9f990d95796baa5d6ca7cccd2855275322ee52bb7cafa93",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_67f39c56-8ae9-40ad-ac49-f3f5d6bc5046": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_67f39c56-8ae9-40ad-ac49-f3f5d6bc5046",
+      "promptHash": "38a681a70a95d888cf8bf77e224dae56c5dc00cafa7d2cf67b1c54eb222968aa",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_9e3588bd-259a-4b37-90a5-0efb731d4bfb": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_9e3588bd-259a-4b37-90a5-0efb731d4bfb",
+      "promptHash": "a44f2f3acb2022f608636061fd6e916b50d1a44f52013ec92e5b734a0dbcb870",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_e1d291b2-e91e-439d-8e54-1a7b69f8369d": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_e1d291b2-e91e-439d-8e54-1a7b69f8369d",
+      "promptHash": "f63a44c90e58030cc6edc67047905f62bc435b31260f4890a2c6dd2c85755c9d",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_a2e093cd-b680-4044-a1ab-7bd37bd6da21": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_a2e093cd-b680-4044-a1ab-7bd37bd6da21",
+      "promptHash": "b3a91db0265eada920d21d7216a9f576947646e69e665fd965e842e617d16330",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_fadf4034-e1f9-4652-a5f3-974dc5b32e23": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_fadf4034-e1f9-4652-a5f3-974dc5b32e23",
+      "promptHash": "00e507e17cf7325afa51df74e20164189ba02bdb45dade65f06e55c1bfaf13e2",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:61a85f2e3549b5367bd3b3039e168f962af772ff62d16c6615d976ec73e41715:ses_aut_c48d9119-afea-4ed6-8707-d3c9d882dfa5": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\aplikasi-karyawan-kokarsi",
+      "sessionId": "ses_aut_c48d9119-afea-4ed6-8707-d3c9d882dfa5",
+      "promptHash": "8bda31b3288afe57e3e4753002eff4e5e9a51f43ae973e28fdddb698d49f4777",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
     }
   }
 }

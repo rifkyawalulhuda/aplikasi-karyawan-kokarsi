@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { UPLOAD_LIMITS_MB } from '~/utils/upload-policy'
+
 const props = withDefaults(defineProps<{
   modelValue: File | null
   uploading?: boolean
@@ -14,7 +16,7 @@ const props = withDefaults(defineProps<{
   uploading: false,
   uploadedName: '',
   accept: 'application/pdf',
-  maxSizeMb: 10,
+  maxSizeMb: UPLOAD_LIMITS_MB.DOCUMENT,
   hint: '',
   canDelete: false,
   deleting: false

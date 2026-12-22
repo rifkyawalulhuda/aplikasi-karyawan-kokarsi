@@ -7,6 +7,7 @@ import { existsSync, mkdirSync } from 'fs'
 import { SpaceDocumentsService } from './space-documents.service'
 import { CreateDocumentDto, UpdateDocumentDto } from './dto/create-document.dto'
 import { validateImageBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 
 function ensureUploadDir() {
   const dir = join(process.cwd(), 'uploads', 'documents')
@@ -77,7 +78,7 @@ export class SpaceDocumentsController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 5 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.IMAGE },
   }))
   async uploadImage(
     @Param('spaceId', ParseIntPipe) spaceId: number,

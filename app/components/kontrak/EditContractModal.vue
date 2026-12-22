@@ -17,6 +17,7 @@ const emit = defineEmits<{
 }>()
 
 const toast = useToast()
+const { compressFile } = useFileCompressor()
 const auth = useAuthStore()
 const { confirmDeleteToast } = useConfirmDeleteToast()
 const formId = useId()
@@ -51,8 +52,9 @@ watch(selectedFile, async (file) => {
 
   uploadingDoc.value = true
   try {
+    const compressed = await compressFile(file)
     const formData = new FormData()
-    formData.append('document', file)
+    formData.append('document', compressed.file)
     const res = await $fetch<{ documentUrl?: string }>(`/api/contracts/${props.contract.id}/document`, {
       method: 'POST',
       body: formData

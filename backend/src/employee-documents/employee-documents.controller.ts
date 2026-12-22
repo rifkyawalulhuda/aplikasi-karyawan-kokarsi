@@ -21,6 +21,7 @@ import { extname, join } from 'path'
 import { readFileSync, unlinkSync } from 'fs'
 import { EmployeeDocumentsService, CreateEmployeeDocumentDto, UpdateEmployeeDocumentDto } from './employee-documents.service'
 import { validateImageBuffer, validatePdfBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 
 @UseGuards(AuthGuard('jwt'))
 @Controller('employee-documents')
@@ -99,7 +100,7 @@ export class EmployeeDocumentsController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
+    limits: { fileSize: UPLOAD_LIMITS.DOCUMENT },
   }))
   async uploadFile(
     @Param('id', ParseIntPipe) id: number,

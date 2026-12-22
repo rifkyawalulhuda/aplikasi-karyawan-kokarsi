@@ -6,6 +6,7 @@ import { IsString, MinLength, IsOptional } from 'class-validator'
 import { extname, join } from 'path'
 import { SettingsService } from './settings.service'
 import { validateImageBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 
 class UpdateGeneralSettingsDto {
   @IsOptional()
@@ -122,7 +123,7 @@ export class SettingsController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 2 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.PHOTO },
   }))
   async uploadLogo(@Request() req: any, @UploadedFile() file: Express.Multer.File) {
     if (!file) throw new BadRequestException('File tidak ditemukan')
@@ -155,7 +156,7 @@ export class SettingsController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 5 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.IMAGE },
   }))
   async uploadLoginImage(
     @Request() req: any,

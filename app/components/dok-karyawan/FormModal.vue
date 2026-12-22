@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UPLOAD_LIMITS, UPLOAD_LIMITS_MB } from '~/utils/upload-policy'
 import * as z from 'zod'
 import type { FormSubmitEvent } from '@nuxt/ui'
 import { CalendarDate } from '@internationalized/date'
@@ -29,6 +30,7 @@ const emit = defineEmits<{
 }>()
 
 const toast = useToast()
+const { compressFile } = useFileCompressor()
 const loading = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
 const selectedFile = ref<File | null>(null)
@@ -144,8 +146,8 @@ function onFileChange(e: Event) {
     selectedFile.value = null
     return
   }
-  if (file.size > 10 * 1024 * 1024) {
-    fileError.value = 'Ukuran file maksimal 10MB'
+  if (file.size > UPLOAD_LIMITS.DOCUMENT) {
+    fileError.value = `Ukuran file maksimal ${UPLOAD_LIMITS_MB.DOCUMENT}MB`
     target.value = ''
     selectedFile.value = null
     return
@@ -162,6 +164,8 @@ function clearFile() {
 // --- Upload file ---
 async function uploadFile(docId: number) {
   if (!selectedFile.value) return
+  const compressed = await compressFile(selectedFile.value)
+  selectedFile.value = compressed.file
   const formData = new FormData()
   formData.append('file', selectedFile.value)
   await $fetch(`/api/employee-documents/${docId}/file`, {
@@ -173,8 +177,8 @@ async function uploadFile(docId: number) {
 
 // --- Submit ---
 async function onSubmit(event: FormSubmitEvent<Schema>) {
-  if (selectedFile.value && selectedFile.value.size > 10 * 1024 * 1024) {
-    fileError.value = 'Ukuran file maksimal 10MB'
+  if (selectedFile.value && selectedFile.value.size > UPLOAD_LIMITS.DOCUMENT) {
+    fileError.value = `Ukuran file maksimal ${UPLOAD_LIMITS_MB.DOCUMENT}MB`
     return
   }
 

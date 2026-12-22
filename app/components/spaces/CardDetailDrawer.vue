@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CardPriority, SpaceCard, SpaceCardAttachment, SpaceCardChecklist, SpaceCardComment } from '~/types/space'
+import { isAllowedDocumentMime, UPLOAD_LIMITS, UPLOAD_LIMITS_MB } from '~/utils/upload-policy'
 import type { CalendarDate } from '@internationalized/date'
 import { colorHex, errorMessage, labelColor, PRIORITY_CONFIG } from './board-meta'
 
@@ -204,16 +205,36 @@ const attLinkName = ref('')
 const attLinkUrl = ref('')
 const attLinkOpen = ref(false)
 const uploadingAtt = ref(false)
+const { compressFile } = useFileCompressor()
 const fileInputRef = ref<HTMLInputElement | null>(null)
 
 async function uploadAttFile(e: Event) {
   const input = e.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
+  if (!isAllowedDocumentMime(file.type)) {
+    toast.add({
+      title: 'Format tidak didukung',
+      description: 'Gunakan file PDF, JPG, PNG, atau WEBP.',
+      color: 'error',
+    })
+    input.value = ''
+    return
+  }
+  if (file.size > UPLOAD_LIMITS.SPACE_ATTACHMENT) {
+    toast.add({
+      title: 'File terlalu besar',
+      description: `Maksimal ukuran lampiran adalah ${UPLOAD_LIMITS_MB.SPACE_ATTACHMENT} MB.`,
+      color: 'error',
+    })
+    input.value = ''
+    return
+  }
   uploadingAtt.value = true
   try {
+    const compressed = await compressFile(file)
     const fd = new FormData()
-    fd.append('file', file)
+    fd.append('file', compressed.file)
     // fetch native: $fetch men-serialisasi FormData sebagai JSON (multipart rusak)
     const res = await fetch(`${base()}/attachments`, { method: 'POST', body: fd, credentials: 'include' })
     if (!res.ok) {
@@ -646,6 +667,7 @@ const checklists = computed(() => card.value?.checklists ?? [])
                 ref="fileInputRef"
                 type="file"
                 class="hidden"
+                accept="application/pdf,image/jpeg,image/png,image/webp"
                 @change="uploadAttFile"
               >
               <UButton

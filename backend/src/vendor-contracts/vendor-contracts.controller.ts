@@ -10,6 +10,7 @@ import { extname, join } from 'path'
 import { readFileSync, unlinkSync } from 'fs'
 import { VendorContractsService, CreateVendorContractDto } from './vendor-contracts.service'
 import { validateImageBuffer, validatePdfBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 import { VendorContractCategory } from '@prisma/client'
 
 @UseGuards(AuthGuard('jwt'))
@@ -91,7 +92,7 @@ export class VendorContractsController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 10 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.DOCUMENT },
   }))
   async uploadFile(
     @Param('id', ParseIntPipe) id: number,

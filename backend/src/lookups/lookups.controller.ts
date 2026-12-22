@@ -4,6 +4,7 @@ import { FileInterceptor } from '@nestjs/platform-express'
 import { LookupsService, CreateDocumentTypeDto, CreateCompanyDto, CreateBankDto } from './lookups.service'
 import { IsNotEmpty, IsString } from 'class-validator'
 import * as XLSX from 'xlsx'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 
 class CreateLookupDto {
   @IsString()
@@ -192,7 +193,7 @@ export class LookupsController {
 
   @Post('companies/bulk-import')
   @UseInterceptors(FileInterceptor('file', {
-    limits: { fileSize: 10 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.IMPORT },
   }))
   async bulkImportCompanies(@UploadedFile() file: Express.Multer.File) {
     if (!file) throw new BadRequestException('File tidak ditemukan')

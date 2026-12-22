@@ -5,6 +5,7 @@ import { diskStorage } from 'multer'
 import { extname, join } from 'path'
 import { readFileSync, unlinkSync } from 'fs'
 import { validateImageBuffer, validatePdfBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 import { CreateGeneralArchiveDto, GeneralArchivesService } from './general-archives.service'
 
 @UseGuards(AuthGuard('jwt'))
@@ -39,7 +40,7 @@ export class GeneralArchivesController {
       if (!file.mimetype.match(/\/(jpg|jpeg|png|webp|pdf)$/)) return cb(new BadRequestException('Hanya file PDF atau gambar yang diizinkan'), false)
       cb(null, true)
     },
-    limits: { fileSize: 10 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.DOCUMENT },
   }))
   async uploadFile(@Param('id', ParseIntPipe) id: number, @UploadedFile() file: Express.Multer.File) {
     if (!file) throw new BadRequestException('File tidak ditemukan')

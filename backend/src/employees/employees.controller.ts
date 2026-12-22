@@ -5,6 +5,7 @@ import { diskStorage } from 'multer'
 import { extname, join } from 'path'
 import { EmployeesService, CreateEmployeeDto, UpdateEmployeeDto, OffboardingDto, BulkUpdateBankRowDto } from './employees.service'
 import { validateImageBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 
 @UseGuards(AuthGuard('jwt'))
 @Controller('employees')
@@ -128,7 +129,7 @@ export class EmployeesController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 2 * 1024 * 1024 }, // 2MB
+    limits: { fileSize: UPLOAD_LIMITS.PHOTO },
   }))
   async uploadPhoto(
     @Param('id', ParseIntPipe) id: number,

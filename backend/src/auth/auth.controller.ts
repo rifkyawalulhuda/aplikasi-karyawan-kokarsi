@@ -8,6 +8,7 @@ import { extname, join } from 'path'
 import { existsSync, unlinkSync } from 'fs'
 import { IsString, MinLength } from 'class-validator'
 import { validateImageBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 import { ActivityLogService } from '../activity-log/activity-log.service'
 
 class LoginDto {
@@ -110,7 +111,7 @@ export class AuthController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 2 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.PHOTO },
   }))
   async uploadProfilePhoto(@Request() req: any, @UploadedFile() file: Express.Multer.File) {
     if (!file) throw new BadRequestException('File foto tidak ditemukan')

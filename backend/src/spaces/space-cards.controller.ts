@@ -1,5 +1,5 @@
 import {
-  Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Put,
+  BadRequestException, Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Put,
   Request, Sse, UploadedFile, UseGuards, UseInterceptors, MessageEvent,
 } from '@nestjs/common'
 import { AuthGuard } from '@nestjs/passport'
@@ -11,8 +11,10 @@ import { SpaceCardsService } from './space-cards.service'
 import { SpaceSseService } from './space-sse.service'
 import { CreateCardDto, MoveCardDto, UpdateCardDto } from './dto/create-card.dto'
 import { CreateCommentDto, UpdateCommentDto } from './dto/create-comment.dto'
-import { existsSync, mkdirSync } from 'fs'
+import { existsSync, mkdirSync, readFileSync, unlinkSync } from 'fs'
 import { join } from 'path'
+import { validateDocumentBuffer } from '../shared/file-validation.util'
+import { isAllowedDocumentMime, UPLOAD_LIMITS } from '../shared/upload-policy'
 
 function ensureUploadDir() {
   const dir = join(process.cwd(), 'uploads', 'spaces')
@@ -140,9 +142,15 @@ export class SpaceCardsController {
         cb(null, `${uniqueSuffix}${extname(file.originalname)}`)
       },
     }),
-    limits: { fileSize: 20 * 1024 * 1024 }, // 20MB
+    fileFilter: (_req, file, cb) => {
+      if (!isAllowedDocumentMime(file.mimetype)) {
+        return cb(new BadRequestException('Hanya file PDF, JPG, PNG, atau WEBP yang diizinkan'), false)
+      }
+      cb(null, true)
+    },
+    limits: { fileSize: UPLOAD_LIMITS.SPACE_ATTACHMENT },
   }))
-  addAttachment(
+  async addAttachment(
     @Param('spaceId', ParseIntPipe) spaceId: number,
     @Param('cardId', ParseIntPipe) cardId: number,
     @UploadedFile() file: Express.Multer.File | undefined,
@@ -151,6 +159,12 @@ export class SpaceCardsController {
   ) {
     const name = req.user?.fullName ?? req.user?.name ?? req.user?.username ?? 'User'
     if (file) {
+      try {
+        await validateDocumentBuffer(readFileSync(file.path))
+      } catch (err) {
+        try { unlinkSync(file.path) } catch {}
+        throw err
+      }
       return this.cardsService.addAttachmentFile(spaceId, cardId, file, req.user.sub, name)
     }
     if (body.url) {

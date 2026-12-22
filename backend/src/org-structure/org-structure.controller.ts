@@ -12,6 +12,7 @@ import {
   OrgStructureService, CreateOrgPeriodDto, CreateOrgPositionDto, MoveOrgPositionDto,
 } from './org-structure.service'
 import { validateImageBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 
 @UseGuards(AuthGuard('jwt'))
 @Controller('org-structure')
@@ -107,7 +108,7 @@ export class OrgStructureController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 2 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.PHOTO },
   }))
   async uploadPhoto(
     @Param('id', ParseIntPipe) id: number,

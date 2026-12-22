@@ -1,6 +1,5 @@
 import { BadRequestException } from '@nestjs/common'
-
-const ALLOWED_IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp']
+import { ALLOWED_DOCUMENT_MIMES, ALLOWED_IMAGE_MIMES } from './upload-policy'
 
 type DetectedMime = 'image/jpeg' | 'image/png' | 'image/webp' | 'application/pdf' | undefined
 
@@ -34,7 +33,7 @@ export function detectMimeFromBuffer(buffer: Buffer): DetectedMime {
  */
 export async function validateImageBuffer(buffer: Buffer): Promise<void> {
   const mime = detectMimeFromBuffer(buffer)
-  if (!mime || !ALLOWED_IMAGE_MIMES.includes(mime)) {
+  if (!mime || !(ALLOWED_IMAGE_MIMES as readonly string[]).includes(mime)) {
     throw new BadRequestException('File bukan gambar yang valid (jpg, png, webp)')
   }
 }
@@ -46,6 +45,17 @@ export async function validatePdfBuffer(buffer: Buffer): Promise<void> {
   const mime = detectMimeFromBuffer(buffer)
   if (!mime || mime !== 'application/pdf') {
     throw new BadRequestException('File bukan PDF yang valid')
+  }
+}
+
+/**
+ * Verifikasi magic bytes file PDF atau gambar (jpg, png, webp).
+ * Dipakai untuk upload yang menerima dokumen PDF maupun gambar.
+ */
+export async function validateDocumentBuffer(buffer: Buffer): Promise<void> {
+  const mime = detectMimeFromBuffer(buffer)
+  if (!mime || !(ALLOWED_DOCUMENT_MIMES as readonly string[]).includes(mime)) {
+    throw new BadRequestException('File harus berupa PDF atau gambar yang valid (jpg, png, webp)')
   }
 }
 

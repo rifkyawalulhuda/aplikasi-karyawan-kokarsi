@@ -57,3 +57,5 @@ logs/
 
 # File wasm pdfjs-dist hasil scripts/sync-pdfjs-wasm.mjs (regenerate otomatis)
 public/pdfjs-wasm/
+# Worker PDF.js untuk kompresi PDF (regenerate otomatis)
+public/pdf.js/

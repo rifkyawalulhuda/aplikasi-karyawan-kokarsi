@@ -10,6 +10,7 @@ import { extname, join } from 'path'
 import { readFileSync, unlinkSync } from 'fs'
 import { AkteDokumenService, CreateAkteDokumenDto, UpdateAkteDokumenDto } from './akte-dokumen.service'
 import { validateImageBuffer, validatePdfBuffer } from '../shared/file-validation.util'
+import { UPLOAD_LIMITS } from '../shared/upload-policy'
 
 @UseGuards(AuthGuard('jwt'))
 @Controller('akte-dokumen')
@@ -64,7 +65,7 @@ export class AkteDokumenController {
       }
       cb(null, true)
     },
-    limits: { fileSize: 10 * 1024 * 1024 },
+    limits: { fileSize: UPLOAD_LIMITS.DOCUMENT },
   }))
   async uploadFile(
     @Param('id', ParseIntPipe) id: number,
