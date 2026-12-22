@@ -24,9 +24,9 @@ const sourceFile = join(
 const targetFile = join(projectRoot, 'public', 'pdf.js', 'pdf.worker.min.mjs')
 
 if (!existsSync(sourceFile)) {
-  console.warn(`[sync-pdf-compress-worker] file worker tidak ditemukan: ${sourceFile}`)
-  console.warn('[sync-pdf-compress-worker] kompresi PDF akan gagal memuat worker PDF.js.')
-  process.exit(0)
+  console.error(`[sync-pdf-compress-worker] file worker tidak ditemukan: ${sourceFile}`)
+  console.error('[sync-pdf-compress-worker] pasang dependensi dengan benar sebelum build.')
+  process.exit(1)
 }
 
 mkdirSync(dirname(targetFile), { recursive: true })

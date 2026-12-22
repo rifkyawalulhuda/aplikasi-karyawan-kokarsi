@@ -205,7 +205,7 @@ const attLinkName = ref('')
 const attLinkUrl = ref('')
 const attLinkOpen = ref(false)
 const uploadingAtt = ref(false)
-const { compressFile } = useFileCompressor()
+const { prepareFile } = useCompressedUpload()
 const fileInputRef = ref<HTMLInputElement | null>(null)
 
 async function uploadAttFile(e: Event) {
@@ -232,7 +232,7 @@ async function uploadAttFile(e: Event) {
   }
   uploadingAtt.value = true
   try {
-    const compressed = await compressFile(file)
+    const compressed = await prepareFile(file)
     const fd = new FormData()
     fd.append('file', compressed.file)
     // fetch native: $fetch men-serialisasi FormData sebagai JSON (multipart rusak)

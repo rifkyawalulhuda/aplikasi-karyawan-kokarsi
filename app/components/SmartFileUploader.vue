@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import type { FileCompressionResult } from '~/composables/useFileCompressor'
+import {
+  ALLOWED_DOCUMENT_MIMES,
+  isAllowedDocumentMime,
+  UPLOAD_LIMITS,
+} from '~/utils/upload-policy'
 
 const props = withDefaults(defineProps<{
-  uploadUrl?: string
+  uploadUrl: string
+  fieldName?: string
+  maxSizeBytes?: number
 }>(), {
-  uploadUrl: '/api/upload',
+  fieldName: 'file',
+  maxSizeBytes: UPLOAD_LIMITS.DOCUMENT,
 })
 
 const emit = defineEmits<{
@@ -20,7 +28,10 @@ const uploading = ref(false)
 const uploadError = ref('')
 const uploaded = ref(false)
 
-const ACCEPT = 'image/jpeg,image/png,image/webp,application/pdf'
+const ACCEPT = ALLOWED_DOCUMENT_MIMES.join(',')
+const maxSizeMb = computed(() => Math.round(props.maxSizeBytes / 1024 / 1024))
+const isBusy = computed(() => isCompressing.value || uploading.value)
+const isLocked = computed(() => isBusy.value || uploaded.value)
 
 const savedPercent = computed(() => {
   if (!result.value?.isCompressed || result.value.originalSize <= 0) return 0
@@ -43,29 +54,43 @@ function formatSize(bytes: number): string {
 }
 
 function pickFile() {
+  if (isLocked.value) return
   inputRef.value?.click()
 }
 
 async function onFileChange(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
-  if (!file) return
+  input.value = ''
+  if (!file || isLocked.value) return
 
   result.value = null
   uploadError.value = ''
   uploaded.value = false
+  error.value = null
+
+  if (!isAllowedDocumentMime(file.type)) {
+    uploadError.value = 'Tipe file tidak didukung. Gunakan JPG, PNG, WEBP, atau PDF.'
+    return
+  }
+
+  if (file.size > props.maxSizeBytes) {
+    uploadError.value = `Ukuran file maksimal ${maxSizeMb.value} MB.`
+    return
+  }
+
   result.value = await compressFile(file)
-  input.value = ''
 }
 
 async function uploadFile() {
-  if (!result.value || uploading.value || isCompressing.value) return
+  const current = result.value
+  if (!current || uploading.value || isCompressing.value || uploaded.value) return
 
   uploading.value = true
   uploadError.value = ''
   try {
     const formData = new FormData()
-    formData.append('file', result.value.file)
+    formData.append(props.fieldName, current.file)
 
     // Native fetch: $fetch/ofetch tidak aman untuk multipart FormData di proyek ini.
     const response = await fetch(props.uploadUrl, {
@@ -82,7 +107,7 @@ async function uploadFile() {
     emit('uploaded', data)
     toast.add({
       title: 'Upload berhasil',
-      description: `File "${result.value.file.name}" berhasil diunggah.`,
+      description: `File "${current.file.name}" berhasil diunggah.`,
       color: 'success',
     })
   } catch (err) {
@@ -105,6 +130,7 @@ async function uploadFile() {
       type="file"
       class="hidden"
       :accept="ACCEPT"
+      :disabled="isLocked"
       @change="onFileChange"
     >
 
@@ -114,26 +140,29 @@ async function uploadFile() {
       class="flex items-center gap-3 rounded-xl border border-dashed p-3 text-left transition-colors"
       :class="isCompressing
         ? 'cursor-wait border-primary/40 bg-primary/5'
-        : 'border-default hover:border-primary/40 hover:bg-elevated/40'"
-      :aria-label="isCompressing ? 'Sedang mengompresi file' : 'Pilih file gambar atau PDF'"
-      @click="isCompressing ? undefined : pickFile()"
-      @keydown.enter.prevent="isCompressing ? undefined : pickFile()"
-      @keydown.space.prevent="isCompressing ? undefined : pickFile()"
+        : isLocked
+          ? 'cursor-not-allowed opacity-70'
+          : 'border-default hover:border-primary/40 hover:bg-elevated/40'"
+      :aria-label="isCompressing ? 'Sedang mengompresi file' : uploading ? 'Sedang mengunggah file' : 'Pilih file gambar atau PDF'"
+      :aria-disabled="isLocked"
+      @click="isLocked ? undefined : pickFile()"
+      @keydown.enter.prevent="isLocked ? undefined : pickFile()"
+      @keydown.space.prevent="isLocked ? undefined : pickFile()"
     >
       <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
         <UIcon
-          :name="isCompressing ? 'i-lucide-loader-circle' : 'i-lucide-upload-cloud'"
+          :name="isBusy ? 'i-lucide-loader-circle' : 'i-lucide-upload-cloud'"
           class="size-5"
-          :class="isCompressing ? 'animate-spin' : ''"
+          :class="isBusy ? 'animate-spin' : ''"
           aria-hidden="true"
         />
       </span>
       <span class="min-w-0 flex-1">
         <span class="block text-sm font-medium text-highlighted">
-          {{ isCompressing ? 'Mengompresi file...' : 'Pilih gambar atau dokumen PDF' }}
+          {{ isCompressing ? 'Mengompresi file...' : uploading ? 'Mengunggah file...' : 'Pilih gambar atau dokumen PDF' }}
         </span>
         <span class="mt-0.5 block text-xs text-muted">
-          JPG, PNG, WEBP, atau PDF. File dikompresi otomatis sebelum diunggah.
+          JPG, PNG, WEBP, atau PDF maksimal {{ maxSizeMb }} MB. File dikompresi otomatis sebelum diunggah.
         </span>
       </span>
       <UButton
@@ -142,16 +171,24 @@ async function uploadFile() {
         size="sm"
         color="neutral"
         variant="outline"
+        :disabled="isLocked"
         @click.stop="pickFile"
       />
     </div>
 
     <div v-if="isCompressing" class="mt-3">
-      <div class="mb-1 flex items-center justify-between text-xs text-muted">
+      <div class="mb-1 flex items-center justify-between text-xs text-muted" aria-live="polite">
         <span>Memproses file...</span>
         <span>{{ progress }}%</span>
       </div>
-      <div class="h-2 overflow-hidden rounded-full bg-elevated">
+      <div
+        class="h-2 overflow-hidden rounded-full bg-elevated"
+        role="progressbar"
+        aria-label="Progres kompresi file"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-valuenow="progress"
+      >
         <div
           class="h-full rounded-full bg-primary transition-all duration-200"
           :style="{ width: `${progress}%` }"
@@ -217,7 +254,7 @@ async function uploadFile() {
         icon="i-lucide-upload"
         color="primary"
         :loading="uploading"
-        :disabled="!result || isCompressing || uploading"
+        :disabled="!result || isCompressing || uploading || uploaded"
         @click="uploadFile"
       />
     </div>

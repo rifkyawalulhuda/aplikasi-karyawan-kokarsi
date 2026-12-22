@@ -30,7 +30,7 @@ const emit = defineEmits<{
 }>()
 
 const toast = useToast()
-const { compressFile } = useFileCompressor()
+const { prepareFile } = useCompressedUpload()
 const loading = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
 const selectedFile = ref<File | null>(null)
@@ -119,10 +119,9 @@ function onFileSelected(e: Event) {
 
 async function uploadFile(id: number) {
   if (!selectedFile.value) return
-  const compressed = await compressFile(selectedFile.value)
-  selectedFile.value = compressed.file
+  const compressed = await prepareFile(selectedFile.value)
   const formData = new FormData()
-  formData.append('file', selectedFile.value)
+  formData.append('file', compressed.file)
   await $fetch(`/api/akte-dokumen/${id}/file`, {
     method: 'POST',
     body: formData,

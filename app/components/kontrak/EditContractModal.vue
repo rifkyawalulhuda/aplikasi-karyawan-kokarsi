@@ -17,7 +17,7 @@ const emit = defineEmits<{
 }>()
 
 const toast = useToast()
-const { compressFile } = useFileCompressor()
+const { prepareFile } = useCompressedUpload()
 const auth = useAuthStore()
 const { confirmDeleteToast } = useConfirmDeleteToast()
 const formId = useId()
@@ -47,26 +47,48 @@ const endMinDateCal = computed(() =>
   startDateCal.value ? startDateCal.value.add({ days: 1 }) : null
 )
 
+let uploadToken = 0
+let uploadController: AbortController | null = null
+
+onBeforeUnmount(() => {
+  uploadToken += 1
+  uploadController?.abort()
+  uploadController = null
+})
+
 watch(selectedFile, async (file) => {
   if (!file || !props.contract) return
 
+  const token = ++uploadToken
+  uploadController?.abort()
+  const controller = new AbortController()
+  uploadController = controller
   uploadingDoc.value = true
+
   try {
-    const compressed = await compressFile(file)
+    const compressed = await prepareFile(file)
+    if (token !== uploadToken) return
+
     const formData = new FormData()
     formData.append('document', compressed.file)
     const res = await $fetch<{ documentUrl?: string }>(`/api/contracts/${props.contract.id}/document`, {
       method: 'POST',
-      body: formData
+      body: formData,
+      signal: controller.signal,
     })
+    if (token !== uploadToken) return
     state.documentUrl = res?.documentUrl ?? ''
     toast.add({ title: 'Dokumen berhasil diunggah', color: 'success' })
   } catch (err) {
+    if (token !== uploadToken) return
     const message = (err as { data?: { message?: string } })?.data?.message ?? 'Terjadi kesalahan'
     toast.add({ title: 'Gagal mengunggah dokumen', description: message, color: 'error' })
   } finally {
-    uploadingDoc.value = false
-    selectedFile.value = null
+    if (token === uploadToken) {
+      uploadController = null
+      uploadingDoc.value = false
+      selectedFile.value = null
+    }
   }
 })
 

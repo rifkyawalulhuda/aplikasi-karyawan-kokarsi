@@ -8,7 +8,7 @@ interface Archive { id: number; documentName: string; documentNumber?: string | 
 const props = defineProps<{ open: boolean; mode: 'add' | 'edit'; initialData?: Archive | null }>()
 const emit = defineEmits<{ 'update:open': [boolean]; saved: [] }>()
 const toast = useToast()
-const { compressFile } = useFileCompressor()
+const { prepareFile } = useCompressedUpload()
 const loading = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
 const selectedFile = ref<File | null>(null)
@@ -65,10 +65,9 @@ function chooseFile() {
 
 async function uploadFile(id: number) {
   if (!selectedFile.value) return
-  const compressed = await compressFile(selectedFile.value)
-  selectedFile.value = compressed.file
+  const compressed = await prepareFile(selectedFile.value)
   const body = new FormData()
-  body.append('file', selectedFile.value)
+  body.append('file', compressed.file)
   await $fetch(`/api/general-archives/${id}/file`, { method: 'POST', body })
 }
 

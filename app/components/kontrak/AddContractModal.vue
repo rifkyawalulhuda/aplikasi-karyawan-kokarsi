@@ -16,7 +16,7 @@ const emit = defineEmits<{
 }>()
 
 const toast = useToast()
-const { compressFile } = useFileCompressor()
+const { prepareFile } = useCompressedUpload()
 const formId = useId()
 const loading = ref(false)
 const { toCalDate, fromCalDate, formatDisplay } = useDatePicker()
@@ -336,7 +336,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     if (selectedFile.value && created?.id) {
       uploadingDoc.value = true
       try {
-        const compressed = await compressFile(selectedFile.value)
+        const compressed = await prepareFile(selectedFile.value)
         const formData = new FormData()
         formData.append('document', compressed.file)
         await $fetch(`/api/contracts/${created.id}/document`, {
