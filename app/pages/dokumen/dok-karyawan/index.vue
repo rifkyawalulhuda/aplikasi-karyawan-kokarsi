@@ -412,7 +412,7 @@ const columns: TableColumn<EmployeeSummary>[] = [
           td: 'border-b border-default',
           separator: 'h-0',
         }"
-        @select="(row: any) => openDrawer(row.original.employee.id)"
+        @select="(_e: any, row: any) => openDrawer(row.original.employee.id)"
       >
         <template #empty>
           <div class="flex flex-col items-center gap-2 py-12 text-muted">
